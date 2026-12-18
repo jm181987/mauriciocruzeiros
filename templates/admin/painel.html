@@ -1,0 +1,31 @@
+{% extends "admin/index.html" %}
+{% load i18n %}
+{% block extrastyle %}{{ block.super }}
+<style>
+#content-main{float:none;width:100%}.dashboard #content{width:auto;max-width:1100px}.painel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:24px 0}.painel-card{border:1px solid var(--hairline-color);border-radius:12px;padding:20px;background:var(--body-bg);display:flex;flex-direction:column;gap:12px}.painel-card h2{font-size:19px;margin:0;color:var(--body-fg)}.painel-card p{margin:0;line-height:1.5;color:var(--body-quiet-color)}.painel-card a{display:block;padding:10px 14px;border-radius:6px;background:var(--button-bg);color:var(--button-fg);font-weight:600;text-align:center}.painel-card a:hover{background:var(--button-hover-bg)}.painel-card a:focus-visible{outline:3px solid var(--link-fg);outline-offset:3px}.painel-avancado{margin-top:28px}.painel-avancado summary{cursor:pointer;font-weight:600;padding:12px 0}.painel-intro{font-size:15px;line-height:1.6}
+</style>{% endblock %}
+{% block content %}
+<div id="content-main">
+<p class="painel-intro">Bem-vindo! Escolha o que deseja atualizar no site. As alterações são salvas ao clicar em Salvar.</p>
+<div class="painel-grid">
+{% for app in app_list %}{% if app.app_label == 'cms' %}{% for model in app.models %}
+{% if model.object_name == 'Produto' or model.object_name == 'Bloco' or model.object_name == 'Foto' or model.object_name == 'Destaque' or model.object_name == 'Duvida' or model.object_name == 'Pagina' or model.object_name == 'Site' %}
+<section class="painel-card">
+{% if model.object_name == 'Produto' %}<h2>Cruzeiros e preços</h2><p>Atualize roteiros, valores e links de reserva.</p>
+{% elif model.object_name == 'Bloco' %}<h2>Página inicial</h2><p>Altere os textos, imagens e botões da página principal.</p>
+{% elif model.object_name == 'Foto' %}<h2>Biblioteca de fotos</h2><p>Envie novas imagens. Substituir uma foto altera todos os lugares onde ela é usada.</p>
+{% elif model.object_name == 'Destaque' %}<h2>Galeria de fotos</h2><p>Escolha as fotos exibidas na página inicial.</p>
+{% elif model.object_name == 'Duvida' %}<h2>Perguntas frequentes</h2><p>Edite as perguntas e respostas dos clientes.</p>
+{% elif model.object_name == 'Pagina' %}<h2>Outras páginas</h2><p>Edite ou crie páginas de informações.</p>
+{% elif model.object_name == 'Site' %}<h2>Contato e identidade</h2><p>Configure o contato e o rodapé das páginas internas.</p>{% endif %}
+{% if model.admin_url %}<a href="{{ model.admin_url }}">Gerenciar</a>{% endif %}
+{% if model.add_url %}<a href="{{ model.add_url }}">{% if model.object_name == 'Produto' %}Adicionar cruzeiro{% elif model.object_name == 'Foto' %}Enviar foto{% else %}Adicionar novo{% endif %}</a>{% endif %}
+</section>
+{% endif %}{% endfor %}{% endif %}{% endfor %}
+</div>
+<details class="painel-avancado"><summary>Administração avançada</summary>
+{% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
+</details>
+</div>
+{% endblock %}
+{% block sidebar %}{% endblock %}

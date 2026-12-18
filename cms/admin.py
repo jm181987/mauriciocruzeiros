@@ -7,6 +7,8 @@ from .models import Site, Foto, Produto, Pagina, Galeria
 
 admin.site.site_header = 'Maurício Cruzeiros'
 admin.site.site_title = 'Administração'
+admin.site.index_title = 'O que você deseja fazer hoje?'
+admin.site.index_template = 'admin/painel.html'
 
 class FotoForm(forms.ModelForm):
     arquivo = forms.ImageField(required=False,help_text='Até 8 MB e 24 megapixels. As fotos são públicas.')
@@ -33,7 +35,10 @@ class Fotos(admin.ModelAdmin):
     form = FotoForm
     search_fields = ['descricao']
     list_display = ['descricao','preview']
+    list_display_links = ['descricao','preview']
+    fields = ['arquivo','descricao','preview']
     readonly_fields = ['preview']
+    @admin.display(description='Foto atual')
     def preview(self,obj):
         if obj and obj.pk:
             return format_html('<img src="/foto/{}/" width="120">',obj.pk)
@@ -46,7 +51,7 @@ class Config(admin.ModelAdmin):
 
 class Album(admin.TabularInline):
     model = Galeria
-    extra = 1
+    extra = 0
     autocomplete_fields = ['imagem']
 
 @admin.register(Pagina)
@@ -56,6 +61,9 @@ class Editor(admin.ModelAdmin):
     list_filter = ['publicado']
     search_fields = ['titulo','texto','resumo']
     inlines = [Album]
+    autocomplete_fields = ['capa']
+    save_on_top = True
+    fieldsets = [('Conteúdo', {'fields': ('titulo','resumo','texto','capa','publicado')}), ('Opções avançadas', {'fields': ('ordem',), 'classes': ('collapse',)})]
 
 from .models import Bloco, Destaque, Duvida
 
@@ -66,11 +74,13 @@ class Roteiros(Editor):
         if field and db_field.name in ("saida","destino","resumo"):
             field.label = {"saida":"Duração ou temporada","destino":"Itinerário","resumo":"Descrição no catálogo"}[db_field.name]
         return field
-    list_display = ['titulo','categoria','valor','ordem','publicado']
+    list_display = ['titulo','categoria','valor','publicado','ordem']
+    list_editable = ['valor','publicado','ordem']
     list_filter = ['categoria','publicado']
     fieldsets = [
-        ('Catálogo',{'fields':('titulo','categoria','selo','saida','destino','resumo','valor','capa','ordem','publicado')}),
-        ('Página de detalhes',{'fields':('texto','preco','link','botao'),'classes':('collapse',)})]
+        ('Catálogo',{'fields':('titulo','categoria','valor','saida','destino','resumo','capa','publicado')}),
+        ('Reserva e detalhes',{'fields':('link','texto','preco')}),
+        ('Opções avançadas',{'fields':('selo','botao','ordem'),'classes':('collapse',)})]
 
 @admin.register(Bloco)
 class Inicio(Config):
@@ -79,7 +89,9 @@ class Inicio(Config):
     search_fields = ['rotulo','texto','url','secao']
     readonly_fields = ['secao','rotulo']
     autocomplete_fields = ['imagem']
-    list_per_page = 50
+    list_per_page = 25
+    list_display_links = ['rotulo','atual']
+    @admin.display(description='Conteúdo atual')
     def atual(self,obj):
         if obj.imagem_id:
             return format_html('<img src="/foto/{}/" width="90">',obj.imagem_id)
@@ -101,11 +113,13 @@ class Inicio(Config):
 @admin.register(Destaque,Duvida)
 class Colecao(admin.ModelAdmin):
     list_display = ['__str__','ordem','publicado']
+    save_on_top = True
     list_editable = ['ordem','publicado']
     list_filter = ['publicado']
 
 @admin.register(Site)
 class Detalhes(Config):
+    autocomplete_fields = ['logo']
     fieldsets = [('Cabeçalho e rodapé das páginas internas', {
         'fields': ('nome','logo','catalogo','contato','whatsapp','email','rodape'),
         'description': 'Para alterar a página inicial use Página inicial — textos, imagens e links.'

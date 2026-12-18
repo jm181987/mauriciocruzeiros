@@ -4,7 +4,15 @@ import dj_database_url
 
 BASE_DIR = Path(__file__).parent
 SECRET_KEY = os.environ['SECRET_KEY']
-ALLOWED_HOSTS = os.environ['ALLOWED_HOSTS'].split(',') + ['localhost','127.0.0.1']
+ALLOWED_HOSTS = ['mauriciocruzeiros.knjpro.site', 'localhost', '127.0.0.1']
+ALLOWED_HOSTS.extend(host.strip() for host in os.getenv('ALLOWED_HOSTS', '').split(',')
+                     if host.strip() and host.strip() != '*')
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {'stderr': {'class': 'logging.StreamHandler'}},
+    'loggers': {'django.security': {'handlers': ['stderr'], 'level': 'WARNING', 'propagate': False}},
+}
 DATABASES = {'default': dj_database_url.parse(os.environ['DATABASE_URL'], conn_max_age=60, conn_health_checks=True)}
 INSTALLED_APPS = ['django.contrib.' + app for app in ('admin','auth','contenttypes','sessions','messages','staticfiles')] + ['axes','cms']
 MIDDLEWARE = [

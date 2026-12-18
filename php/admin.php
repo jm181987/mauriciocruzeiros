@@ -8,7 +8,10 @@ function post($k){return is_string($_POST[$k]??null)?trim($_POST[$k]):'';}
 function legacy_login($user,$password){
  $r=one('SELECT password FROM auth_user WHERE username=? AND is_active AND is_superuser',[$user]);
  if(!$r)return false;
- $p=explode('
+ $p=explode(chr(36),$r['password']);
+ if(count($p)!==4||$p[0]!=='pbkdf2_sha256'||!ctype_digit($p[1])||(int)$p[1]<1||(int)$p[1]>5000000)return false;
+ return hash_equals($p[3],base64_encode(hash_pbkdf2('sha256',$password,$p[2],(int)$p[1],32,true)));
+}
 function field($name,$label,$value='',$type='text'){echo '<label>'.h($label).'<input type="'.h($type).'" name="'.h($name).'" value="'.h($value).'"></label>';}
 function category($value='brasil'){echo '<label>Destino<select name="categoria">';foreach(['brasil'=>'Brasil','caribe'=>'Caribe','travessia'=>'Travessia e Europa','golfo'=>'Golfo Árabe'] as $k=>$v)echo '<option value="'.h($k).'" '.($k===$value?'selected':'').'>'.h($v).'</option>';echo '</select></label>';}
 function startform(){echo '<form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="'.h($_SESSION['csrf']).'">';}

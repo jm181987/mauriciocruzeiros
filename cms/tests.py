@@ -45,3 +45,16 @@ class Publicacao(TestCase):
         self.assertContains(home,'Caribe no MSC Seashore')
         for foto in Foto.objects.all():
             self.assertEqual(self.client.get(f'/foto/{foto.pk}/').status_code,200)
+
+    def test_painel_simplificado(self):
+        admin = User.objects.create_superuser('painel', password='example-only')
+        self.client.force_login(admin)
+        response = self.client.get('/admin/')
+        self.assertTemplateUsed(response, 'admin/painel.html')
+        self.assertContains(response, 'Cruzeiros e preços')
+        self.assertContains(response, 'Biblioteca de fotos')
+        self.assertContains(response, '/admin/cms/produto/')
+        staff = User.objects.create_user('staff', is_staff=True)
+        self.client.force_login(staff)
+        response = self.client.get('/admin/')
+        self.assertNotContains(response, 'Cruzeiros e preços')

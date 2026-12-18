@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if item %}{{ item }} · {% endif %}{{ config }}</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f3;color:#073747;font:17px/1.55 system-ui;overflow-wrap:anywhere}
+header,footer,nav,.brand{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+header,footer,main{padding:24px 6vw}header,footer{justify-content:space-between}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}.brand,h1,h2,h3{font:normal 30px/1.1 Georgia}
+.brand img{max-height:58px;max-width:140px}
+section{background:radial-gradient(ellipse at 85% 130%,#36aaa1,transparent 60%),linear-gradient(120deg,#062d45,#096080);color:white;padding:9vw 6vw;position:relative;isolation:isolate}
+section img{position:absolute;inset:0;height:100%;z-index:-2}
+section:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#052738dc,transparent);z-index:-1}
+h1{font-size:clamp(44px,6vw,96px);max-width:17ch;margin:0 0 22px}
+h2{font-size:42px}h3{margin:10px 0}p,article{max-width:68ch;white-space:pre-line}
+.btn{display:inline-block;background:#ffcb82;color:#132f3c;padding:12px 24px;border-radius:32px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px;margin:30px 0}
+.card,figure{background:white;border-radius:16px;overflow:hidden;margin:0}
+.card div,figcaption{padding:22px}img{display:block;width:100%;object-fit:cover}.card img{aspect-ratio:1.6}
+footer{background:#062d45;color:white;margin-top:60px}small{letter-spacing:.08em}
+</style>
+<header><a class="brand" href="/">{% if config.logo_id %}<img src="/foto/{{ config.logo_id }}/" alt="">{% endif %}{{ config }}</a>
+<nav><a href="/#catalogo">{{ config.catalogo }}</a>{% for p in paginas %}<a href="/pagina/{{ p.pk }}/">{{ p }}</a>{% endfor %}
+{% if config.whatsapp or config.email %}<a class="btn" href="#contato">{{ config.contato }}</a>{% endif %}</nav></header>
+{% if item %}
+<section>{% if item.capa_id %}<img src="/foto/{{ item.capa_id }}/" alt="{{ item.capa }}">{% endif %}
+<small>{{ item.destino }}</small><h1>{{ item }}</h1><p>{{ item.resumo }}</p>{{ item.saida }} <strong>{{ item.preco }}</strong></section>
+<main><article>{{ item.texto }}</article>
+{% if item.link %}<p><a class="btn" href="{{ item.link }}">{{ item.botao }}</a></p>{% endif %}
+<div class="grid">{% for g in galeria %}<figure><img loading="lazy" src="/foto/{{ g.imagem_id }}/" alt="{{ g.imagem }}">{% if g.legenda %}<figcaption>{{ g.legenda }}</figcaption>{% endif %}</figure>{% endfor %}</div></main>
+{% else %}
+<section>{% if config.capa_id %}<img src="/foto/{{ config.capa_id }}/" alt="{{ config.capa }}">{% endif %}
+<h1>{{ config.titulo }}</h1><p>{{ config.introducao }}</p><a class="btn" href="#catalogo">{{ config.catalogo }} ↓</a></section>
+<main id="catalogo"><h2>{{ config.catalogo }}</h2><div class="grid">
+{% for p in produtos %}<a class="card" href="/produto/{{ p.pk }}/">{% if p.capa_id %}<img loading="lazy" src="/foto/{{ p.capa_id }}/" alt="{{ p.capa }}">{% endif %}
+<div><small>{{ p.destino }}</small><h3>{{ p }} ↗</h3><p>{{ p.resumo }}</p>{{ p.saida }} <strong>{{ p.preco }}</strong></div></a>
+{% empty %}{{ config.vazio }}{% endfor %}</div></main>
+{% endif %}
+<footer id="contato"><p>{{ config }}<br>{{ config.rodape }}</p>
+{% if config.email %}<a href="mailto:{{ config.email }}">{{ config.email }}</a>{% endif %}
+{% if config.whatsapp %}<a class="btn" href="https://wa.me/{{ config.whatsapp }}?text={{ item.titulo|urlencode }}">{{ config.contato }} ↗</a>{% endif %}</footer></html>

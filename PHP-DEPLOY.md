@@ -1,0 +1,3 @@
+# PHP preview
+
+Use Dockerfile.php in a separate Coolify preview, port 8000, HTTPS. Keep the existing DATABASE_URL (PostgreSQL); use a backup or clone for testing. Set ADMIN_PASSWORD_HASH to a PHP password_hash() value generated locally with PHP. Existing Django accounts are not used by this preview. Do not expose the preview without HTTPS. Verify /health/, /, product and page URLs, image delivery, login, saving and logout before switching production. The default Dockerfile remains unchanged. This preview edits existing products, text, photos and contact; creation and FAQ/gallery management are not yet implemented.

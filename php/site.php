@@ -33,7 +33,7 @@ footer{background:#062d45;color:white;margin-top:60px}small{letter-spacing:.08em
 <main id="catalogo"><h2><?= h($config['catalogo'] ?? '') ?></h2><div class="grid">
 <?php foreach ($produtos as $p): ?><a class="card" href="/produto/<?= h($p['id'] ?? '') ?>/"><?php if (!empty($p['capa_id'])): ?><img loading="lazy" src="/foto/<?= h($p['capa_id'] ?? '') ?>/" alt="<?= h($p['capa'] ?? '') ?>"><?php endif; ?>
 <div><small><?= h($p['destino'] ?? '') ?></small><h3><?= h($p['titulo'] ?? '') ?> ↗</h3><p><?= h($p['resumo'] ?? '') ?></p><?= h($p['saida'] ?? '') ?> <strong><?= h($p['preco'] ?? '') ?></strong></div></a>
-<?php endforeach; if (!$produtos): foreach ([0] as $_): ?><?= h($config['vazio'] ?? '') ?><?php endforeach; ?></div></main>
+<?php endforeach; if (!$produtos): ?><?= h($config['vazio'] ?? '') ?><?php endif; ?></div></main>
 <?php endif; ?>
 <footer id="contato"><p><?= h($config['nome'] ?? '') ?><br><?= h($config['rodape'] ?? '') ?></p>
 <?php if (!empty($config['email'])): ?><a href="mailto:<?= h($config['email'] ?? '') ?>"><?= h($config['email'] ?? '') ?></a><?php endif; ?>

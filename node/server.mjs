@@ -11,14 +11,14 @@ import {fileURLToPath} from 'node:url';
 const app=express(), pool=new pg.Pool({connectionString:process.env.DATABASE_URL});
 const rows=async(q,p=[]) => (await pool.query(q,p)).rows, one=async(q,p=[]) => (await rows(q,p))[0];
 const h=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const safeJSON=v=>JSON.stringify(v).replace(/[<>&']/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
-const js=v=>safeJSON(String(v??'')).slice(1,-1).replace(/\\n/g,'\\n');
+const safeJSON=v=>JSON.stringify(v).replace(/[<>&']/g,c=>'\u005c'+'u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
+const js=v=>safeJSON(String(v??'')).slice(1,-1);
 const cats={brasil:'Brasil',caribe:'Caribe',travessia:'Travessia e Europa',golfo:'Golfo Árabe'};
 app.disable('x-powered-by');app.set('trust proxy',1);app.set('view engine','ejs');app.set('views',fileURLToPath(new URL('./views',import.meta.url)));
 app.locals.h=h;app.locals.js=js;app.locals.safeJSON=safeJSON;
 app.use((req,res,next)=>{res.set('X-Content-Type-Options','nosniff');next()});
 app.get('/health/',async(req,res)=>{await pool.query('SELECT id FROM cms_site LIMIT 1');res.send('ok')});
-app.get('/foto/:id',async(req,res)=>{const f=await one('SELECT dados FROM cms_foto WHERE id=$1',[req.params.id]);if(!f)return res.sendStatus(404);res.type('webp').send(f.dados)});
+app.get('/foto/:id',async(req,res)=>{const f=await one('SELECT dados FROM cms_foto WHERE id=$1',[req.params.id]);if(!f)return res.sendStatus(404);res.type(f.dados[0]===255&&f.dados[1]===216?'jpeg':f.dados[0]===137?'png':'webp').send(f.dados)});
 const products='SELECT c.*,p.*,f.descricao AS capa, EXISTS(SELECT 1 FROM cms_galeria g WHERE g.conteudo_id=c.id) AS tem_galeria FROM cms_conteudo c JOIN cms_produto p ON p.conteudo_ptr_id=c.id LEFT JOIN cms_foto f ON f.id=c.capa_id';
 async function publicData(){return {config:await one('SELECT * FROM cms_site WHERE id=1'),paginas:await rows('SELECT c.* FROM cms_conteudo c JOIN cms_pagina p ON p.conteudo_ptr_id=c.id WHERE c.publicado ORDER BY c.ordem,c.id'),produtos:await rows(products+' WHERE c.publicado ORDER BY c.ordem,c.id')}}
 app.get('/',async(req,res)=>{const {paginas,produtos}=await publicData(),c={};for(const b of await rows('SELECT * FROM cms_bloco')){c[b.chave]=b.url||b.texto;if(b.imagem_id)c[b.chave+'_id']=b.imagem_id}const catalog={products:produtos.map(p=>({id:String(p.id),cat:p.categoria,badge:p.selo||cats[p.categoria],nights:p.saida,name:p.titulo,route:p.destino,desc:p.resumo,price:Number(p.valor),img:p.capa_id?'/foto/'+p.capa_id+'/':'data:,',alt:p.capa||p.titulo,details:Boolean(p.texto||p.link||p.preco||p.tem_galeria)})),filters:['todos','caribe','brasil','travessia','golfo'].map(id=>({id,label:c[id]||id})),gallery:(await rows('SELECT * FROM cms_destaque WHERE publicado ORDER BY ordem,id')).map(g=>({img:'/foto/'+g.imagem_id+'/',cap:g.legenda})),places:(c.faixa||'').split(/\r?\n/),contact:c.orcamento||''};res.render('inicio',{c,paginas,catalog,faq:await rows('SELECT * FROM cms_duvida WHERE publicado ORDER BY ordem,id')})});

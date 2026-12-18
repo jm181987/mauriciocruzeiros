@@ -44,6 +44,9 @@ class Conteudo(m.Model):
         return self.titulo
 
 class Produto(Conteudo):
+    categoria = m.CharField(max_length=20,choices=[("brasil","Brasil"),("caribe","Caribe"),("travessia","Travessia e Europa"),("golfo","Golfo Árabe")],default="brasil")
+    selo = m.CharField(max_length=65,blank=True)
+    valor = m.PositiveIntegerField("valor de referência por pessoa (R$)",default=0)
     destino = m.CharField(max_length=160,blank=True)
     saida = m.CharField('saída',max_length=120,blank=True)
     preco = m.CharField('preço e condições',max_length=120,blank=True)
@@ -64,3 +67,41 @@ class Galeria(m.Model):
         ordering = ['ordem','id']
         verbose_name = 'imagem'
         verbose_name_plural = 'imagens da galeria'
+
+class Bloco(m.Model):
+    chave = m.SlugField(unique=True)
+    secao = m.CharField('seção',max_length=70)
+    rotulo = m.CharField('campo',max_length=180)
+    texto = m.TextField(blank=True)
+    url = m.URLField(blank=True,max_length=500)
+    imagem = foto('imagem')
+    class Meta:
+        verbose_name = 'conteúdo da página inicial'
+        verbose_name_plural = 'Página inicial — textos, imagens e links'
+        ordering = ['id']
+    def __str__(self):
+        return f'{self.secao} • {self.rotulo}'
+
+class Destaque(m.Model):
+    imagem = m.ForeignKey(Foto,on_delete=m.PROTECT)
+    legenda = m.CharField(max_length=200)
+    ordem = m.PositiveIntegerField(default=0)
+    publicado = m.BooleanField(default=True)
+    class Meta:
+        ordering = ['ordem','id']
+        verbose_name = 'foto da galeria'
+        verbose_name_plural = 'Galeria da página inicial'
+    def __str__(self):
+        return self.legenda
+
+class Duvida(m.Model):
+    pergunta = m.CharField(max_length=220)
+    resposta = m.TextField()
+    ordem = m.PositiveIntegerField(default=0)
+    publicado = m.BooleanField(default=True)
+    class Meta:
+        ordering = ['ordem','id']
+        verbose_name = 'dúvida frequente'
+        verbose_name_plural = 'Dúvidas frequentes'
+    def __str__(self):
+        return self.pergunta

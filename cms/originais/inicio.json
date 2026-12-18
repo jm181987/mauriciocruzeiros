@@ -1,0 +1,1344 @@
+{
+  "products": [
+    {
+      "id": "seashore-caribe",
+      "cat": "caribe",
+      "badge": "Caribe",
+      "nights": "7 noites",
+      "name": "Caribe no MSC Seashore",
+      "route": "Nassau · Ocean Cay · Cozumel · Costa Maya",
+      "desc": "O roteiro clássico do Caribe a bordo de um dos navios mais modernos da MSC, com a ilha privativa Ocean Cay nas Bahamas.",
+      "price": 4899,
+      "img": "1.jpeg",
+      "alt": "MSC Seashore em praia de águas turquesa nas Bahamas"
+    },
+    {
+      "id": "bahamas-ocean-cay",
+      "cat": "caribe",
+      "badge": "Bahamas",
+      "nights": "4–5 noites",
+      "name": "Bahamas & Ocean Cay",
+      "route": "Nassau · Ocean Cay MSC Marine Reserve",
+      "desc": "Praia privativa, mar turquesa e o navio como resort flutuante. Ideal para a primeira viagem de cruzeiro.",
+      "price": 3999,
+      "img": "11.webp",
+      "alt": "Praia em Nassau com navios de cruzeiro ao fundo"
+    },
+    {
+      "id": "costa-diadema-santos",
+      "cat": "brasil",
+      "badge": "Brasil",
+      "nights": "Temporada 2026/27",
+      "name": "Costa Diadema saindo de Santos",
+      "route": "Santos · costa brasileira",
+      "desc": "A abertura da temporada brasileira da Costa Cruzeiros, embarcando em Santos sem precisar de voo internacional.",
+      "price": 2799,
+      "img": "3.jpeg",
+      "alt": "Costa Diadema navegando em frente à orla de Santos"
+    },
+    {
+      "id": "msc-seaview-brasil",
+      "cat": "brasil",
+      "badge": "Brasil",
+      "nights": "3–7 noites",
+      "name": "MSC Seaview na América do Sul",
+      "route": "Santos · Rio de Janeiro · costa brasileira",
+      "desc": "Piscinas, promenade à beira-mar e o pôr do sol da varanda — a temporada brasileira em grande estilo.",
+      "price": 2499,
+      "img": "7.jpeg",
+      "alt": "MSC Seaview com o Pão de Açúcar ao fundo"
+    },
+    {
+      "id": "travessia-grandiosa",
+      "cat": "travessia",
+      "badge": "Travessia",
+      "nights": "Brasil → Europa",
+      "name": "Travessia Brasil–Europa no MSC Grandiosa",
+      "route": "Atlântico · Lanzarote · Málaga · Valência",
+      "desc": "Cruze o oceano com calma, dias de mar para relaxar e paradas inesquecíveis até a Europa.",
+      "price": 6499,
+      "img": "2.webp",
+      "alt": "MSC Grandiosa em alto-mar ao entardecer"
+    },
+    {
+      "id": "mediterraneo-malaga",
+      "cat": "travessia",
+      "badge": "Europa",
+      "nights": "7 noites",
+      "name": "Mediterrâneo & Málaga",
+      "route": "Málaga · Valência · costa espanhola",
+      "desc": "História, gastronomia e cidades que misturam arte, tradição e encanto em cada esquina.",
+      "price": 5899,
+      "img": "8.webp",
+      "alt": "Catedral e porto de Málaga, na Espanha"
+    },
+    {
+      "id": "golfo-euribia",
+      "cat": "golfo",
+      "badge": "Golfo Árabe",
+      "nights": "7 noites",
+      "name": "Golfo Árabe no MSC Euribia",
+      "route": "Dubai · Abu Dhabi · Sir Bani Yas · Doha · Bahrein",
+      "desc": "O pacote completo pelo Golfo Árabe: arranha-céus, deserto, ilha privativa e cultura milenar.",
+      "price": 7299,
+      "img": "6.jpeg",
+      "alt": "Navio no porto de Dubai com o skyline ao fundo"
+    },
+    {
+      "id": "abu-dhabi-doha",
+      "cat": "golfo",
+      "badge": "Emirados & Catar",
+      "nights": "7 noites",
+      "name": "Abu Dhabi, Doha & o deserto",
+      "route": "Abu Dhabi · Doha · Sir Bani Yas",
+      "desc": "A Grande Mesquita de mármore branco, dunas, passeio de camelo e o segredo mais bem guardado de Abu Dhabi.",
+      "price": 6899,
+      "img": "13.jpeg",
+      "alt": "Grande Mesquita Sheikh Zayed em Abu Dhabi"
+    }
+  ],
+  "gallery": [
+    {
+      "img": "5.webp",
+      "cap": "Ocean Cay, Bahamas — praia privativa da MSC"
+    },
+    {
+      "img": "4.webp",
+      "cap": "Pôr do sol da varanda da cabine"
+    },
+    {
+      "img": "9.jpeg",
+      "cap": "Cozumel, Caribe mexicano"
+    },
+    {
+      "img": "10.jpeg",
+      "cap": "Deck da popa ao entardecer"
+    },
+    {
+      "img": "12.webp",
+      "cap": "MSC Grandiosa em alto-mar"
+    },
+    {
+      "img": "3.jpeg",
+      "cap": "Costa Diadema em Santos"
+    },
+    {
+      "img": "13.jpeg",
+      "cap": "Grande Mesquita, Abu Dhabi"
+    }
+  ],
+  "faq": [
+    [
+      "Cruzeiro é só para quem é rico?",
+      "Não. Com planejamento estratégico e o assessoramento certo, o cruzeiro pode ser uma das viagens mais completas — hospedagem, alimentação e entretenimento a bordo, conhecendo vários destinos sem trocar de hotel. Peça um orçamento e compare."
+    ],
+    [
+      "Como peço um orçamento?",
+      "Monte sua lista de roteiros aqui no site e toque em “Enviar minha lista para orçamento”, ou fale direto pelo link de orçamentos do perfil. Informe datas aproximadas e quantas pessoas viajam para receber valores reais."
+    ],
+    [
+      "Quais documentos preciso para embarcar?",
+      "Depende do roteiro: cruzeiros pela costa brasileira e internacionais têm exigências diferentes de documento, passaporte e vistos. O Mauricio confirma exatamente o que você precisa para o seu roteiro antes da reserva."
+    ],
+    [
+      "Por que não comprar direto no site da companhia?",
+      "Comprando sozinho, você vira só um número de reserva — e se tiver um problema, boa sorte no 0800. Com assessoria, você tem alguém que já viveu o roteiro para ajudar na escolha da cabine, nas datas e em cada etapa até o embarque."
+    ],
+    [
+      "Posso viajar sozinho(a)?",
+      "Pode — e pode mudar a sua vida. A vida é curta demais para ficar esperando a boa vontade do destino ou a disponibilidade dos outros. Fale com o Mauricio sobre as melhores opções para viajantes solo."
+    ]
+  ],
+  "blocks": {
+    "b0": {
+      "secao": "SEO",
+      "rotulo": "Título da página",
+      "texto": "Mauricio Cruzeiros — O cruzeiro dos seus sonhos",
+      "url": "",
+      "img": ""
+    },
+    "b1": {
+      "secao": "SEO",
+      "rotulo": "Descrição",
+      "texto": "Mauricio Abimorad — Cruzeiros e Viagens de Navio. Ajuda você a planejar o cruzeiro dos sonhos: Caribe, Brasil, travessia Brasil–Europa e Golfo Árabe.",
+      "url": "",
+      "img": ""
+    },
+    "b2": {
+      "secao": "Abertura",
+      "rotulo": "Foto • Mauricio Abimorad, especialista em cruzeiros",
+      "texto": "Mauricio Abimorad, especialista em cruzeiros",
+      "url": "",
+      "img": "0.jpeg"
+    },
+    "b3": {
+      "secao": "Abertura",
+      "rotulo": "Mauricio",
+      "texto": "Mauricio",
+      "url": "",
+      "img": ""
+    },
+    "b4": {
+      "secao": "Abertura",
+      "rotulo": "Cruzeiros",
+      "texto": "Cruzeiros",
+      "url": "",
+      "img": ""
+    },
+    "b5": {
+      "secao": "Abertura",
+      "rotulo": "Cruzeiros e viagens de navio",
+      "texto": "Cruzeiros e viagens de navio",
+      "url": "",
+      "img": ""
+    },
+    "b6": {
+      "secao": "Abertura",
+      "rotulo": "Embarcar agora ⚓",
+      "texto": "Embarcar agora ⚓",
+      "url": "",
+      "img": ""
+    },
+    "b7": {
+      "secao": "Cabeçalho",
+      "rotulo": "Foto • 0.jpeg",
+      "texto": "",
+      "url": "",
+      "img": "0.jpeg"
+    },
+    "b8": {
+      "secao": "Cabeçalho",
+      "rotulo": "Mauricio Cruzeiros",
+      "texto": "Mauricio Cruzeiros",
+      "url": "",
+      "img": ""
+    },
+    "b9": {
+      "secao": "Cabeçalho",
+      "rotulo": "VIAGENS DE NAVIO",
+      "texto": "VIAGENS DE NAVIO",
+      "url": "",
+      "img": ""
+    },
+    "b10": {
+      "secao": "Cabeçalho",
+      "rotulo": "Destinos",
+      "texto": "Destinos",
+      "url": "",
+      "img": ""
+    },
+    "b11": {
+      "secao": "Cabeçalho",
+      "rotulo": "Sobre",
+      "texto": "Sobre",
+      "url": "",
+      "img": ""
+    },
+    "b12": {
+      "secao": "Cabeçalho",
+      "rotulo": "Roteiros",
+      "texto": "Roteiros",
+      "url": "",
+      "img": ""
+    },
+    "b13": {
+      "secao": "Cabeçalho",
+      "rotulo": "Galeria",
+      "texto": "Galeria",
+      "url": "",
+      "img": ""
+    },
+    "b14": {
+      "secao": "Cabeçalho",
+      "rotulo": "Dúvidas",
+      "texto": "Dúvidas",
+      "url": "",
+      "img": ""
+    },
+    "b15": {
+      "secao": "Cabeçalho",
+      "rotulo": "Pedir orçamento",
+      "texto": "Pedir orçamento",
+      "url": "",
+      "img": ""
+    },
+    "orcamento": {
+      "secao": "Cabeçalho",
+      "rotulo": "Link • https://linktr.ee/mauricio.cruzeiros",
+      "texto": "",
+      "url": "https://linktr.ee/mauricio.cruzeiros",
+      "img": ""
+    },
+    "b17": {
+      "secao": "Destaque",
+      "rotulo": "Foto • MSC Seashore ancorado em praia de águas turquesa nas Bahamas",
+      "texto": "MSC Seashore ancorado em praia de águas turquesa nas Bahamas",
+      "url": "",
+      "img": "1.jpeg"
+    },
+    "b18": {
+      "secao": "Destaque",
+      "rotulo": "Foto • MSC Grandiosa navegando em alto-mar ao entardecer",
+      "texto": "MSC Grandiosa navegando em alto-mar ao entardecer",
+      "url": "",
+      "img": "2.webp"
+    },
+    "b19": {
+      "secao": "Destaque",
+      "rotulo": "Foto • Costa Diadema saindo do porto de Santos",
+      "texto": "Costa Diadema saindo do porto de Santos",
+      "url": "",
+      "img": "3.jpeg"
+    },
+    "b20": {
+      "secao": "Destaque",
+      "rotulo": "Foto • Pôr do sol visto da varanda de uma cabine de cruzeiro",
+      "texto": "Pôr do sol visto da varanda de uma cabine de cruzeiro",
+      "url": "",
+      "img": "4.webp"
+    },
+    "b21": {
+      "secao": "Destaque",
+      "rotulo": "Mauricio Abimorad · especialista em cruzeiros",
+      "texto": "Mauricio Abimorad · especialista em cruzeiros",
+      "url": "",
+      "img": ""
+    },
+    "b22": {
+      "secao": "Destaque",
+      "rotulo": "O cruzeiro dos seus",
+      "texto": "O cruzeiro dos seus",
+      "url": "",
+      "img": ""
+    },
+    "b23": {
+      "secao": "Destaque",
+      "rotulo": "sonhos",
+      "texto": "sonhos",
+      "url": "",
+      "img": ""
+    },
+    "b24": {
+      "secao": "Destaque",
+      "rotulo": "começa aqui",
+      "texto": "começa aqui",
+      "url": "",
+      "img": ""
+    },
+    "b25": {
+      "secao": "Destaque",
+      "rotulo": "Eu ajudo você a planejar a viagem de navio perfeita — do Caribe à travessia Brasil–Europa — com assessoria de quem já explorou",
+      "texto": "Eu ajudo você a planejar a viagem de navio perfeita — do Caribe à travessia Brasil–Europa — com assessoria de quem já explorou",
+      "url": "",
+      "img": ""
+    },
+    "b26": {
+      "secao": "Destaque",
+      "rotulo": "mais de 34 países",
+      "texto": "mais de 34 países",
+      "url": "",
+      "img": ""
+    },
+    "b27": {
+      "secao": "Destaque",
+      "rotulo": "e realizou o sonho de centenas de viajantes.",
+      "texto": "e realizou o sonho de centenas de viajantes.",
+      "url": "",
+      "img": ""
+    },
+    "b28": {
+      "secao": "Destaque",
+      "rotulo": "Ver roteiros 🚢",
+      "texto": "Ver roteiros 🚢",
+      "url": "",
+      "img": ""
+    },
+    "b29": {
+      "secao": "Destaque",
+      "rotulo": "Pedir meu orçamento",
+      "texto": "Pedir meu orçamento",
+      "url": "",
+      "img": ""
+    },
+    "b30": {
+      "secao": "Destaque",
+      "rotulo": "países explorados",
+      "texto": "países explorados",
+      "url": "",
+      "img": ""
+    },
+    "b31": {
+      "secao": "Destaque",
+      "rotulo": "Contador 34",
+      "texto": "34",
+      "url": "",
+      "img": ""
+    },
+    "b32": {
+      "secao": "Destaque",
+      "rotulo": "Centenas",
+      "texto": "Centenas",
+      "url": "",
+      "img": ""
+    },
+    "b33": {
+      "secao": "Destaque",
+      "rotulo": "de viajantes realizados",
+      "texto": "de viajantes realizados",
+      "url": "",
+      "img": ""
+    },
+    "b34": {
+      "secao": "Destaque",
+      "rotulo": "publicações no Instagram",
+      "texto": "publicações no Instagram",
+      "url": "",
+      "img": ""
+    },
+    "b35": {
+      "secao": "Destaque",
+      "rotulo": "Contador 149",
+      "texto": "149",
+      "url": "",
+      "img": ""
+    },
+    "b36": {
+      "secao": "Destaque",
+      "rotulo": "4,5 mil",
+      "texto": "4,5 mil",
+      "url": "",
+      "img": ""
+    },
+    "b37": {
+      "secao": "Destaque",
+      "rotulo": "seguidores a bordo",
+      "texto": "seguidores a bordo",
+      "url": "",
+      "img": ""
+    },
+    "b38": {
+      "secao": "Destinos",
+      "rotulo": "Destinos vividos",
+      "texto": "Destinos vividos",
+      "url": "",
+      "img": ""
+    },
+    "b39": {
+      "secao": "Destinos",
+      "rotulo": "Você acorda, abre a cortina e o",
+      "texto": "Você acorda, abre a cortina e o",
+      "url": "",
+      "img": ""
+    },
+    "b40": {
+      "secao": "Destinos",
+      "rotulo": "cenário mudou",
+      "texto": "cenário mudou",
+      "url": "",
+      "img": ""
+    },
+    "b41": {
+      "secao": "Destinos",
+      "rotulo": "Viajar de cruzeiro não é só sobre o destino: é parar de sofrer com a logística e colecionar experiências. Estes são os mares que o Mauricio já navegou — toque em um desti",
+      "texto": "Viajar de cruzeiro não é só sobre o destino: é parar de sofrer com a logística e colecionar experiências. Estes são os mares que o Mauricio já navegou — toque em um destino para ver os roteiros.",
+      "url": "",
+      "img": ""
+    },
+    "b42": {
+      "secao": "Destinos",
+      "rotulo": "Foto • Navio MSC em Ocean Cay, ilha privativa nas Bahamas, com praia e mar turquesa",
+      "texto": "Navio MSC em Ocean Cay, ilha privativa nas Bahamas, com praia e mar turquesa",
+      "url": "",
+      "img": "5.webp"
+    },
+    "b43": {
+      "secao": "Destinos",
+      "rotulo": "Bahamas",
+      "texto": "Bahamas",
+      "url": "",
+      "img": ""
+    },
+    "b44": {
+      "secao": "Destinos",
+      "rotulo": "Ocean Cay &amp; Bahamas",
+      "texto": "Ocean Cay & Bahamas",
+      "url": "",
+      "img": ""
+    },
+    "b45": {
+      "secao": "Destinos",
+      "rotulo": "Praia privativa, o navio ao fundo e o som do DJ. A parada mais desejada do Caribe a bordo do MSC Seashore.",
+      "texto": "Praia privativa, o navio ao fundo e o som do DJ. A parada mais desejada do Caribe a bordo do MSC Seashore.",
+      "url": "",
+      "img": ""
+    },
+    "b46": {
+      "secao": "Destinos",
+      "rotulo": "Ver roteiros do Caribe →",
+      "texto": "Ver roteiros do Caribe →",
+      "url": "",
+      "img": ""
+    },
+    "b47": {
+      "secao": "Destinos",
+      "rotulo": "Foto • Navio de cruzeiro no porto de Dubai com o skyline e o Burj Khalifa ao fundo",
+      "texto": "Navio de cruzeiro no porto de Dubai com o skyline e o Burj Khalifa ao fundo",
+      "url": "",
+      "img": "6.jpeg"
+    },
+    "b48": {
+      "secao": "Destinos",
+      "rotulo": "Golfo Árabe",
+      "texto": "Golfo Árabe",
+      "url": "",
+      "img": ""
+    },
+    "b49": {
+      "secao": "Destinos",
+      "rotulo": "Dubai &amp; Emirados",
+      "texto": "Dubai & Emirados",
+      "url": "",
+      "img": ""
+    },
+    "b50": {
+      "secao": "Destinos",
+      "rotulo": "Onde o deserto encontra o mar: Dubai, Abu Dhabi, Sir Bani Yas, Bahrein e Doha em uma só viagem.",
+      "texto": "Onde o deserto encontra o mar: Dubai, Abu Dhabi, Sir Bani Yas, Bahrein e Doha em uma só viagem.",
+      "url": "",
+      "img": ""
+    },
+    "b51": {
+      "secao": "Destinos",
+      "rotulo": "Ver roteiros do Golfo →",
+      "texto": "Ver roteiros do Golfo →",
+      "url": "",
+      "img": ""
+    },
+    "b52": {
+      "secao": "Destinos",
+      "rotulo": "Foto • MSC Seaview navegando com o Pão de Açúcar ao fundo, no Rio de Janeiro",
+      "texto": "MSC Seaview navegando com o Pão de Açúcar ao fundo, no Rio de Janeiro",
+      "url": "",
+      "img": "7.jpeg"
+    },
+    "b53": {
+      "secao": "Destinos",
+      "rotulo": "Costa brasileira",
+      "texto": "Costa brasileira",
+      "url": "",
+      "img": ""
+    },
+    "b54": {
+      "secao": "Destinos",
+      "rotulo": "Brasil de navio",
+      "texto": "Brasil de navio",
+      "url": "",
+      "img": ""
+    },
+    "b55": {
+      "secao": "Destinos",
+      "rotulo": "Temporada brasileira saindo de Santos e Rio, sem voo internacional e com tudo incluído a bordo.",
+      "texto": "Temporada brasileira saindo de Santos e Rio, sem voo internacional e com tudo incluído a bordo.",
+      "url": "",
+      "img": ""
+    },
+    "b56": {
+      "secao": "Destinos",
+      "rotulo": "Ver roteiros do Brasil →",
+      "texto": "Ver roteiros do Brasil →",
+      "url": "",
+      "img": ""
+    },
+    "b57": {
+      "secao": "Destinos",
+      "rotulo": "Foto • Catedral e porto de Málaga, parada da travessia Brasil–Europa",
+      "texto": "Catedral e porto de Málaga, parada da travessia Brasil–Europa",
+      "url": "",
+      "img": "8.webp"
+    },
+    "b58": {
+      "secao": "Destinos",
+      "rotulo": "Travessia",
+      "texto": "Travessia",
+      "url": "",
+      "img": ""
+    },
+    "b59": {
+      "secao": "Destinos",
+      "rotulo": "Brasil → Europa",
+      "texto": "Brasil → Europa",
+      "url": "",
+      "img": ""
+    },
+    "b60": {
+      "secao": "Destinos",
+      "rotulo": "A travessia do Atlântico no MSC Grandiosa, com paradas como Málaga, Valência e Lanzarote.",
+      "texto": "A travessia do Atlântico no MSC Grandiosa, com paradas como Málaga, Valência e Lanzarote.",
+      "url": "",
+      "img": ""
+    },
+    "b61": {
+      "secao": "Destinos",
+      "rotulo": "Ver travessias →",
+      "texto": "Ver travessias →",
+      "url": "",
+      "img": ""
+    },
+    "b62": {
+      "secao": "Destinos",
+      "rotulo": "Foto • Porto de Cozumel, no México, com mar turquesa e navio ao fundo",
+      "texto": "Porto de Cozumel, no México, com mar turquesa e navio ao fundo",
+      "url": "",
+      "img": "9.jpeg"
+    },
+    "b63": {
+      "secao": "Destinos",
+      "rotulo": "Caribe mexicano",
+      "texto": "Caribe mexicano",
+      "url": "",
+      "img": ""
+    },
+    "b64": {
+      "secao": "Destinos",
+      "rotulo": "Cozumel &amp; Costa Maya",
+      "texto": "Cozumel & Costa Maya",
+      "url": "",
+      "img": ""
+    },
+    "b65": {
+      "secao": "Destinos",
+      "rotulo": "Mar de sete cores, cultura maia e o roteiro clássico de 7 noites pelo Caribe.",
+      "texto": "Mar de sete cores, cultura maia e o roteiro clássico de 7 noites pelo Caribe.",
+      "url": "",
+      "img": ""
+    },
+    "b66": {
+      "secao": "Destinos",
+      "rotulo": "Ver roteiros do Caribe →",
+      "texto": "Ver roteiros do Caribe →",
+      "url": "",
+      "img": ""
+    },
+    "b67": {
+      "secao": "Sobre",
+      "rotulo": "Foto • Deck com piscina na popa de um navio ao pôr do sol, com a esteira do navio no oceano",
+      "texto": "Deck com piscina na popa de um navio ao pôr do sol, com a esteira do navio no oceano",
+      "url": "",
+      "img": "10.jpeg"
+    },
+    "b68": {
+      "secao": "Sobre",
+      "rotulo": "Foto • Foto de Mauricio Abimorad",
+      "texto": "Foto de Mauricio Abimorad",
+      "url": "",
+      "img": "0.jpeg"
+    },
+    "b69": {
+      "secao": "Sobre",
+      "rotulo": "Mauricio Abimorad",
+      "texto": "Mauricio Abimorad",
+      "url": "",
+      "img": ""
+    },
+    "b70": {
+      "secao": "Sobre",
+      "rotulo": "@mauricio.cruzeiros · +34 países",
+      "texto": "@mauricio.cruzeiros · +34 países",
+      "url": "",
+      "img": ""
+    },
+    "b71": {
+      "secao": "Sobre",
+      "rotulo": "Prazer, Mauricio",
+      "texto": "Prazer, Mauricio",
+      "url": "",
+      "img": ""
+    },
+    "b72": {
+      "secao": "Sobre",
+      "rotulo": "Especialista em",
+      "texto": "Especialista em",
+      "url": "",
+      "img": ""
+    },
+    "b73": {
+      "secao": "Sobre",
+      "rotulo": "planejamento de cruzeiros",
+      "texto": "planejamento de cruzeiros",
+      "url": "",
+      "img": ""
+    },
+    "b74": {
+      "secao": "Sobre",
+      "rotulo": "Destino definido, experiência garantida. Viajar não é só conhecer lugares — é sentir, viver e colecionar experiências que transformam quem você é. Eu cuido do planejament",
+      "texto": "Destino definido, experiência garantida. Viajar não é só conhecer lugares — é sentir, viver e colecionar experiências que transformam quem você é. Eu cuido do planejamento para a sua única preocupação ser aproveitar a viagem.",
+      "url": "",
+      "img": ""
+    },
+    "b75": {
+      "secao": "Sobre",
+      "rotulo": "Assessoria personalizada: você não é só um número de reserva.",
+      "texto": "Assessoria personalizada: você não é só um número de reserva.",
+      "url": "",
+      "img": ""
+    },
+    "b76": {
+      "secao": "Sobre",
+      "rotulo": "Roteiros que eu mesmo já vivi — Caribe, travessia, Golfo Árabe e Brasil.",
+      "texto": "Roteiros que eu mesmo já vivi — Caribe, travessia, Golfo Árabe e Brasil.",
+      "url": "",
+      "img": ""
+    },
+    "b77": {
+      "secao": "Sobre",
+      "rotulo": "Guia do Cruzeirista: tudo o que você precisa saber antes de embarcar.",
+      "texto": "Guia do Cruzeirista: tudo o que você precisa saber antes de embarcar.",
+      "url": "",
+      "img": ""
+    },
+    "b78": {
+      "secao": "Sobre",
+      "rotulo": "Mais de 34 países explorados e centenas de viajantes realizados.",
+      "texto": "Mais de 34 países explorados e centenas de viajantes realizados.",
+      "url": "",
+      "img": ""
+    },
+    "b79": {
+      "secao": "Sobre",
+      "rotulo": "Seguir no Instagram",
+      "texto": "Seguir no Instagram",
+      "url": "",
+      "img": ""
+    },
+    "b80": {
+      "secao": "Sobre",
+      "rotulo": "Link • https://www.instagram.com/mauricio.cruzeiros",
+      "texto": "",
+      "url": "https://www.instagram.com/mauricio.cruzeiros",
+      "img": ""
+    },
+    "b81": {
+      "secao": "Sobre",
+      "rotulo": "Montar minha lista",
+      "texto": "Montar minha lista",
+      "url": "",
+      "img": ""
+    },
+    "b82": {
+      "secao": "Como funciona",
+      "rotulo": "Como funciona",
+      "texto": "Como funciona",
+      "url": "",
+      "img": ""
+    },
+    "b83": {
+      "secao": "Como funciona",
+      "rotulo": "Em 3 passos, você está",
+      "texto": "Em 3 passos, você está",
+      "url": "",
+      "img": ""
+    },
+    "b84": {
+      "secao": "Como funciona",
+      "rotulo": "a bordo",
+      "texto": "a bordo",
+      "url": "",
+      "img": ""
+    },
+    "b85": {
+      "secao": "Como funciona",
+      "rotulo": "Escolha o roteiro",
+      "texto": "Escolha o roteiro",
+      "url": "",
+      "img": ""
+    },
+    "b86": {
+      "secao": "Como funciona",
+      "rotulo": "Navegue pelos destinos e monte sua lista de favoritos aqui no site — Caribe, Brasil, travessia ou Golfo Árabe.",
+      "texto": "Navegue pelos destinos e monte sua lista de favoritos aqui no site — Caribe, Brasil, travessia ou Golfo Árabe.",
+      "url": "",
+      "img": ""
+    },
+    "b87": {
+      "secao": "Como funciona",
+      "rotulo": "Peça o orçamento",
+      "texto": "Peça o orçamento",
+      "url": "",
+      "img": ""
+    },
+    "b88": {
+      "secao": "Como funciona",
+      "rotulo": "Envie sua lista pelo canal de orçamentos e receba os valores e datas reais, com assessoria para escolher a melhor cabine.",
+      "texto": "Envie sua lista pelo canal de orçamentos e receba os valores e datas reais, com assessoria para escolher a melhor cabine.",
+      "url": "",
+      "img": ""
+    },
+    "b89": {
+      "secao": "Como funciona",
+      "rotulo": "Embarque sem preocupação",
+      "texto": "Embarque sem preocupação",
+      "url": "",
+      "img": ""
+    },
+    "b90": {
+      "secao": "Como funciona",
+      "rotulo": "Com o planejamento certo, você só precisa arrumar as malas: troque as notificações pelo som das ondas.",
+      "texto": "Com o planejamento certo, você só precisa arrumar as malas: troque as notificações pelo som das ondas.",
+      "url": "",
+      "img": ""
+    },
+    "b91": {
+      "secao": "Roteiros",
+      "rotulo": "Roteiros em destaque",
+      "texto": "Roteiros em destaque",
+      "url": "",
+      "img": ""
+    },
+    "b92": {
+      "secao": "Roteiros",
+      "rotulo": "Monte sua lista e peça",
+      "texto": "Monte sua lista e peça",
+      "url": "",
+      "img": ""
+    },
+    "b93": {
+      "secao": "Roteiros",
+      "rotulo": "orçamento",
+      "texto": "orçamento",
+      "url": "",
+      "img": ""
+    },
+    "b94": {
+      "secao": "Roteiros",
+      "rotulo": "Adicione os roteiros que combinam com você e envie a lista de uma vez. O Mauricio responde com datas, cabines e valores atualizados.",
+      "texto": "Adicione os roteiros que combinam com você e envie a lista de uma vez. O Mauricio responde com datas, cabines e valores atualizados.",
+      "url": "",
+      "img": ""
+    },
+    "b95": {
+      "secao": "Roteiros",
+      "rotulo": "Os valores abaixo são",
+      "texto": "Os valores abaixo são",
+      "url": "",
+      "img": ""
+    },
+    "b96": {
+      "secao": "Roteiros",
+      "rotulo": "preços de referência",
+      "texto": "preços de referência",
+      "url": "",
+      "img": ""
+    },
+    "b97": {
+      "secao": "Roteiros",
+      "rotulo": "para você se planejar — o orçamento final depende de data, cabine e disponibilidade. Confirme sempre com o Mauricio.",
+      "texto": "para você se planejar — o orçamento final depende de data, cabine e disponibilidade. Confirme sempre com o Mauricio.",
+      "url": "",
+      "img": ""
+    },
+    "b98": {
+      "secao": "Galeria",
+      "rotulo": "Galeria",
+      "texto": "Galeria",
+      "url": "",
+      "img": ""
+    },
+    "b99": {
+      "secao": "Galeria",
+      "rotulo": "A vida a bordo,",
+      "texto": "A vida a bordo,",
+      "url": "",
+      "img": ""
+    },
+    "b100": {
+      "secao": "Galeria",
+      "rotulo": "sem filtro",
+      "texto": "sem filtro",
+      "url": "",
+      "img": ""
+    },
+    "b101": {
+      "secao": "Galeria",
+      "rotulo": "Toque em uma foto para ampliar. É esse o pôr do sol que espera por você na varanda da cabine.",
+      "texto": "Toque em uma foto para ampliar. É esse o pôr do sol que espera por você na varanda da cabine.",
+      "url": "",
+      "img": ""
+    },
+    "b102": {
+      "secao": "Galeria",
+      "rotulo": "Fotos ilustrativas dos navios e destinos.",
+      "texto": "Fotos ilustrativas dos navios e destinos.",
+      "url": "",
+      "img": ""
+    },
+    "b103": {
+      "secao": "Instagram",
+      "rotulo": "No Instagram dele",
+      "texto": "No Instagram dele",
+      "url": "",
+      "img": ""
+    },
+    "b104": {
+      "secao": "Instagram",
+      "rotulo": "Viagens reais,",
+      "texto": "Viagens reais,",
+      "url": "",
+      "img": ""
+    },
+    "b105": {
+      "secao": "Instagram",
+      "rotulo": "contadas a bordo",
+      "texto": "contadas a bordo",
+      "url": "",
+      "img": ""
+    },
+    "b106": {
+      "secao": "Instagram",
+      "rotulo": "Cada card abre a publicação real do @mauricio.cruzeiros; as imagens dos cards são ilustrativas dos destinos.",
+      "texto": "Cada card abre a publicação real do @mauricio.cruzeiros; as imagens dos cards são ilustrativas dos destinos.",
+      "url": "",
+      "img": ""
+    },
+    "b107": {
+      "secao": "Instagram",
+      "rotulo": "Link • https://www.instagram.com/p/DY97QI2EZmD/",
+      "texto": "",
+      "url": "https://www.instagram.com/p/DY97QI2EZmD/",
+      "img": ""
+    },
+    "b108": {
+      "secao": "Instagram",
+      "rotulo": "Foto • Praia em Nassau, Bahamas, com navios de cruzeiro ancorados",
+      "texto": "Praia em Nassau, Bahamas, com navios de cruzeiro ancorados",
+      "url": "",
+      "img": "11.webp"
+    },
+    "b109": {
+      "secao": "Instagram",
+      "rotulo": "📍 Bahamas · MSC Seashore",
+      "texto": "📍 Bahamas · MSC Seashore",
+      "url": "",
+      "img": ""
+    },
+    "b110": {
+      "secao": "Instagram",
+      "rotulo": "Caribe a bordo do Seashore",
+      "texto": "Caribe a bordo do Seashore",
+      "url": "",
+      "img": ""
+    },
+    "b111": {
+      "secao": "Instagram",
+      "rotulo": "Nassau, Ocean Cay, Cozumel e Costa Maya no tour completo pelo navio — episódio por episódio no perfil.",
+      "texto": "Nassau, Ocean Cay, Cozumel e Costa Maya no tour completo pelo navio — episódio por episódio no perfil.",
+      "url": "",
+      "img": ""
+    },
+    "b112": {
+      "secao": "Instagram",
+      "rotulo": "Ver no Instagram →",
+      "texto": "Ver no Instagram →",
+      "url": "",
+      "img": ""
+    },
+    "b113": {
+      "secao": "Instagram",
+      "rotulo": "Link • https://www.instagram.com/p/DVuI9laEWyA/",
+      "texto": "",
+      "url": "https://www.instagram.com/p/DVuI9laEWyA/",
+      "img": ""
+    },
+    "b114": {
+      "secao": "Instagram",
+      "rotulo": "Foto • MSC Grandiosa navegando em mar azul profundo",
+      "texto": "MSC Grandiosa navegando em mar azul profundo",
+      "url": "",
+      "img": "12.webp"
+    },
+    "b115": {
+      "secao": "Instagram",
+      "rotulo": "🌊 Oceano Atlântico",
+      "texto": "🌊 Oceano Atlântico",
+      "url": "",
+      "img": ""
+    },
+    "b116": {
+      "secao": "Instagram",
+      "rotulo": "Travessia Brasil–Europa",
+      "texto": "Travessia Brasil–Europa",
+      "url": "",
+      "img": ""
+    },
+    "b117": {
+      "secao": "Instagram",
+      "rotulo": "Relax time em alto-mar no MSC Grandiosa, rumo a Málaga, Valência, Lanzarote e Milão.",
+      "texto": "Relax time em alto-mar no MSC Grandiosa, rumo a Málaga, Valência, Lanzarote e Milão.",
+      "url": "",
+      "img": ""
+    },
+    "b118": {
+      "secao": "Instagram",
+      "rotulo": "Ver no Instagram →",
+      "texto": "Ver no Instagram →",
+      "url": "",
+      "img": ""
+    },
+    "b119": {
+      "secao": "Instagram",
+      "rotulo": "Link • https://www.instagram.com/p/DUMUqVIETLz/",
+      "texto": "",
+      "url": "https://www.instagram.com/p/DUMUqVIETLz/",
+      "img": ""
+    },
+    "b120": {
+      "secao": "Instagram",
+      "rotulo": "Foto • Grande Mesquita Sheikh Zayed, em Abu Dhabi",
+      "texto": "Grande Mesquita Sheikh Zayed, em Abu Dhabi",
+      "url": "",
+      "img": "13.jpeg"
+    },
+    "b121": {
+      "secao": "Instagram",
+      "rotulo": "🇦🇪 Dubai · MSC Euribia",
+      "texto": "🇦🇪 Dubai · MSC Euribia",
+      "url": "",
+      "img": ""
+    },
+    "b122": {
+      "secao": "Instagram",
+      "rotulo": "Golfo Árabe completo",
+      "texto": "Golfo Árabe completo",
+      "url": "",
+      "img": ""
+    },
+    "b123": {
+      "secao": "Instagram",
+      "rotulo": "Dubai, Abu Dhabi, a ilha Sir Bani Yas, Bahrein e Doha: o deserto encontrando o mar.",
+      "texto": "Dubai, Abu Dhabi, a ilha Sir Bani Yas, Bahrein e Doha: o deserto encontrando o mar.",
+      "url": "",
+      "img": ""
+    },
+    "b124": {
+      "secao": "Instagram",
+      "rotulo": "Ver no Instagram →",
+      "texto": "Ver no Instagram →",
+      "url": "",
+      "img": ""
+    },
+    "b125": {
+      "secao": "Dúvidas",
+      "rotulo": "Dúvidas frequentes",
+      "texto": "Dúvidas frequentes",
+      "url": "",
+      "img": ""
+    },
+    "b126": {
+      "secao": "Dúvidas",
+      "rotulo": "Antes de",
+      "texto": "Antes de",
+      "url": "",
+      "img": ""
+    },
+    "b127": {
+      "secao": "Dúvidas",
+      "rotulo": "embarcar",
+      "texto": "embarcar",
+      "url": "",
+      "img": ""
+    },
+    "b128": {
+      "secao": "Convite final",
+      "rotulo": "Foto • 4.webp",
+      "texto": "",
+      "url": "",
+      "img": "4.webp"
+    },
+    "b129": {
+      "secao": "Convite final",
+      "rotulo": "Seu próximo pôr do sol é",
+      "texto": "Seu próximo pôr do sol é",
+      "url": "",
+      "img": ""
+    },
+    "b130": {
+      "secao": "Convite final",
+      "rotulo": "em alto-mar",
+      "texto": "em alto-mar",
+      "url": "",
+      "img": ""
+    },
+    "b131": {
+      "secao": "Convite final",
+      "rotulo": "Esqueça o relógio, troque as notificações pelo som das ondas e tenha o luxo de não fazer absolutamente nada — se você não quiser.",
+      "texto": "Esqueça o relógio, troque as notificações pelo som das ondas e tenha o luxo de não fazer absolutamente nada — se você não quiser.",
+      "url": "",
+      "img": ""
+    },
+    "b132": {
+      "secao": "Convite final",
+      "rotulo": "Pedir orçamento agora",
+      "texto": "Pedir orçamento agora",
+      "url": "",
+      "img": ""
+    },
+    "b133": {
+      "secao": "Convite final",
+      "rotulo": "@mauricio.cruzeiros",
+      "texto": "@mauricio.cruzeiros",
+      "url": "",
+      "img": ""
+    },
+    "b134": {
+      "secao": "Rodapé",
+      "rotulo": "Foto • 0.jpeg",
+      "texto": "",
+      "url": "",
+      "img": "0.jpeg"
+    },
+    "b135": {
+      "secao": "Rodapé",
+      "rotulo": "Mauricio Cruzeiros",
+      "texto": "Mauricio Cruzeiros",
+      "url": "",
+      "img": ""
+    },
+    "b136": {
+      "secao": "Rodapé",
+      "rotulo": "CRUZEIROS E VIAGENS DE NAVIO",
+      "texto": "CRUZEIROS E VIAGENS DE NAVIO",
+      "url": "",
+      "img": ""
+    },
+    "b137": {
+      "secao": "Rodapé",
+      "rotulo": "Mauricio Abimorad · CNPJ 57.839.225/0001-53",
+      "texto": "Mauricio Abimorad · CNPJ 57.839.225/0001-53",
+      "url": "",
+      "img": ""
+    },
+    "b138": {
+      "secao": "Rodapé",
+      "rotulo": "Mais de 34 países explorados e centenas de viajantes realizados.",
+      "texto": "Mais de 34 países explorados e centenas de viajantes realizados.",
+      "url": "",
+      "img": ""
+    },
+    "b139": {
+      "secao": "Rodapé",
+      "rotulo": "Fotos ilustrativas dos navios e destinos citados.",
+      "texto": "Fotos ilustrativas dos navios e destinos citados.",
+      "url": "",
+      "img": ""
+    },
+    "b140": {
+      "secao": "Rodapé",
+      "rotulo": "Instagram",
+      "texto": "Instagram",
+      "url": "",
+      "img": ""
+    },
+    "b141": {
+      "secao": "Rodapé",
+      "rotulo": "Orçamentos",
+      "texto": "Orçamentos",
+      "url": "",
+      "img": ""
+    },
+    "b142": {
+      "secao": "Rodapé",
+      "rotulo": "Criado por KNJ",
+      "texto": "Criado por KNJ",
+      "url": "",
+      "img": ""
+    },
+    "b143": {
+      "secao": "Rodapé",
+      "rotulo": "Link • https://tuweb.knjpro.site/",
+      "texto": "",
+      "url": "https://tuweb.knjpro.site/",
+      "img": ""
+    },
+    "b144": {
+      "secao": "Minha lista",
+      "rotulo": "Minha lista 🧳",
+      "texto": "Minha lista 🧳",
+      "url": "",
+      "img": ""
+    },
+    "b145": {
+      "secao": "Minha lista",
+      "rotulo": "Total de referência",
+      "texto": "Total de referência",
+      "url": "",
+      "img": ""
+    },
+    "b146": {
+      "secao": "Minha lista",
+      "rotulo": "Enviar lista para orçamento",
+      "texto": "Enviar lista para orçamento",
+      "url": "",
+      "img": ""
+    },
+    "b147": {
+      "secao": "Minha lista",
+      "rotulo": "Falar no Instagram",
+      "texto": "Falar no Instagram",
+      "url": "",
+      "img": ""
+    },
+    "b148": {
+      "secao": "Minha lista",
+      "rotulo": "Ao enviar, sua lista é copiada e o canal de orçamentos do Mauricio abre — é só colar e mandar. Valores de referência, sujeitos a data e disponibilidade.",
+      "texto": "Ao enviar, sua lista é copiada e o canal de orçamentos do Mauricio abre — é só colar e mandar. Valores de referência, sujeitos a data e disponibilidade.",
+      "url": "",
+      "img": ""
+    },
+    "b149": {
+      "secao": "Minha lista",
+      "rotulo": "Foto • 5.webp",
+      "texto": "",
+      "url": "",
+      "img": "5.webp"
+    },
+    "b150": {
+      "secao": "Minha lista",
+      "rotulo": "🚢 Roteiros",
+      "texto": "🚢 Roteiros",
+      "url": "",
+      "img": ""
+    },
+    "b151": {
+      "secao": "Minha lista",
+      "rotulo": "Orçamento",
+      "texto": "Orçamento",
+      "url": "",
+      "img": ""
+    },
+    "b152": {
+      "secao": "Minha lista",
+      "rotulo": "🧳 Lista",
+      "texto": "🧳 Lista",
+      "url": "",
+      "img": ""
+    },
+    "todos": {
+      "secao": "Roteiros",
+      "rotulo": "Filtro todos",
+      "texto": "Todos os roteiros",
+      "url": "",
+      "img": ""
+    },
+    "caribe": {
+      "secao": "Roteiros",
+      "rotulo": "Filtro caribe",
+      "texto": "🏝️ Caribe",
+      "url": "",
+      "img": ""
+    },
+    "brasil": {
+      "secao": "Roteiros",
+      "rotulo": "Filtro brasil",
+      "texto": "🇧🇷 Brasil",
+      "url": "",
+      "img": ""
+    },
+    "travessia": {
+      "secao": "Roteiros",
+      "rotulo": "Filtro travessia",
+      "texto": "🌊 Travessia & Europa",
+      "url": "",
+      "img": ""
+    },
+    "golfo": {
+      "secao": "Roteiros",
+      "rotulo": "Filtro golfo",
+      "texto": "🕌 Golfo Árabe",
+      "url": "",
+      "img": ""
+    },
+    "faixa": {
+      "secao": "Roteiros",
+      "rotulo": "Faixa de destinos (um por linha)",
+      "texto": "Bahamas\nOcean Cay\nCozumel\nCosta Maya\nSantos\nRio de Janeiro\nTravessia Brasil–Europa\nMálaga\nValência\nDubai\nAbu Dhabi\nDoha\nSir Bani Yas",
+      "url": "",
+      "img": ""
+    },
+    "preco": {
+      "secao": "Minha lista",
+      "rotulo": "Referência a partir de",
+      "texto": "Referência a partir de",
+      "url": "",
+      "img": ""
+    },
+    "porpessoa": {
+      "secao": "Minha lista",
+      "rotulo": "por pessoa",
+      "texto": "por pessoa",
+      "url": "",
+      "img": ""
+    },
+    "confirmar": {
+      "secao": "Minha lista",
+      "rotulo": "confirmar no orçamento",
+      "texto": "confirmar no orçamento",
+      "url": "",
+      "img": ""
+    },
+    "adicionar": {
+      "secao": "Minha lista",
+      "rotulo": "Adicionar à minha lista 🧳",
+      "texto": "Adicionar à minha lista 🧳",
+      "url": "",
+      "img": ""
+    },
+    "vazia": {
+      "secao": "Minha lista",
+      "rotulo": "Sua lista está vazia ⚓",
+      "texto": "Sua lista está vazia ⚓",
+      "url": "",
+      "img": ""
+    },
+    "instrucao": {
+      "secao": "Minha lista",
+      "rotulo": "Adicione roteiros do catálogo e envie tudo de uma vez para o Mauricio orçar.",
+      "texto": "Adicione roteiros do catálogo e envie tudo de uma vez para o Mauricio orçar.",
+      "url": "",
+      "img": ""
+    },
+    "remover": {
+      "secao": "Minha lista",
+      "rotulo": "Remover",
+      "texto": "Remover",
+      "url": "",
+      "img": ""
+    },
+    "viajantes": {
+      "secao": "Minha lista",
+      "rotulo": "viajante(s)",
+      "texto": "viajante(s)",
+      "url": "",
+      "img": ""
+    },
+    "mensagem": {
+      "secao": "Minha lista",
+      "rotulo": "Olá, Mauricio! Quero orçamento destes roteiros que vi no site:",
+      "texto": "Olá, Mauricio! Quero orçamento destes roteiros que vi no site:",
+      "url": "",
+      "img": ""
+    },
+    "pergunta": {
+      "secao": "Minha lista",
+      "rotulo": "Pode me passar datas e valores atualizados?",
+      "texto": "Pode me passar datas e valores atualizados?",
+      "url": "",
+      "img": ""
+    },
+    "copiada": {
+      "secao": "Minha lista",
+      "rotulo": "Lista copiada! Cole no canal de orçamentos que abriu 💬",
+      "texto": "Lista copiada! Cole no canal de orçamentos que abriu 💬",
+      "url": "",
+      "img": ""
+    }
+  }
+}

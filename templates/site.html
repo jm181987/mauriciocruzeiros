@@ -19,7 +19,7 @@ h2{font-size:42px}h3{margin:10px 0}p,article{max-width:68ch;white-space:pre-line
 footer{background:#062d45;color:white;margin-top:60px}small{letter-spacing:.08em}
 </style>
 <header><a class="brand" href="/">{% if config.logo_id %}<img src="/foto/{{ config.logo_id }}/" alt="">{% endif %}{{ config }}</a>
-<nav><a href="/#catalogo">{{ config.catalogo }}</a>{% for p in paginas %}<a href="/pagina/{{ p.pk }}/">{{ p }}</a>{% endfor %}
+<nav><a href="/#roteiros">{{ config.catalogo }}</a>{% for p in paginas %}<a href="/pagina/{{ p.pk }}/">{{ p }}</a>{% endfor %}
 {% if config.whatsapp or config.email %}<a class="btn" href="#contato">{{ config.contato }}</a>{% endif %}</nav></header>
 {% if item %}
 <section>{% if item.capa_id %}<img src="/foto/{{ item.capa_id }}/" alt="{{ item.capa }}">{% endif %}

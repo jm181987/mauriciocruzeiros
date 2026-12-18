@@ -16,7 +16,7 @@ class Publicacao(TestCase):
         Image.new('RGB',(30,30)).save(buf,'PNG')
         response = self.client.post('/admin/cms/foto/add/',dict(descricao='Mar',arquivo=SimpleUploadedFile('mar.png',buf.getvalue())))
         self.assertEqual(response.status_code,302)
-        foto = Foto.objects.get()
+        foto = Foto.objects.get(descricao='Mar')
         self.assertEqual(self.client.get(f'/foto/{foto.pk}/')['Content-Type'],'image/webp')
         p = Produto.objects.create(titulo='Teste',capa=foto)
         Galeria.objects.create(conteudo=p,imagem=foto)
@@ -31,3 +31,17 @@ class Publicacao(TestCase):
         self.assertContains(self.client.get(f'/produto/{p.pk}/'),'alt="Mar"',count=2)
         self.assertContains(self.client.get(f'/pagina/{page.pk}/'),'Sobre')
         self.assertEqual(self.client.get('/health/').status_code,200)
+
+    def test_inicio(self):
+        from .models import Bloco, Destaque, Duvida
+        self.assertEqual(Produto.objects.filter(publicado=True).count(),8)
+        self.assertEqual(Destaque.objects.count(),7)
+        self.assertEqual(Duvida.objects.count(),5)
+        self.assertEqual(Foto.objects.count(),14)
+        Bloco.objects.filter(chave='orcamento').update(url='https://example.org/contato')
+        home = self.client.get('/',HTTP_HOST='mauriciocruzeiros.knjpro.site',secure=True)
+        self.assertContains(home,'https://example.org/contato')
+        self.assertNotContains(home,'https://linktr.ee/mauricio.cruzeiros')
+        self.assertContains(home,'Caribe no MSC Seashore')
+        for foto in Foto.objects.all():
+            self.assertEqual(self.client.get(f'/foto/{foto.pk}/').status_code,200)

@@ -38,7 +38,6 @@ class Fotos(admin.ModelAdmin):
         if obj and obj.pk:
             return format_html('<img src="/foto/{}/" width="120">',obj.pk)
 
-@admin.register(Site)
 class Config(admin.ModelAdmin):
     def has_add_permission(self,request):
         return False
@@ -50,10 +49,64 @@ class Album(admin.TabularInline):
     extra = 1
     autocomplete_fields = ['imagem']
 
-@admin.register(Produto,Pagina)
+@admin.register(Pagina)
 class Editor(admin.ModelAdmin):
     list_display = ['titulo','ordem','publicado']
     list_editable = ['ordem','publicado']
     list_filter = ['publicado']
     search_fields = ['titulo','texto','resumo']
     inlines = [Album]
+
+from .models import Bloco, Destaque, Duvida
+
+@admin.register(Produto)
+class Roteiros(Editor):
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        field = super().formfield_for_dbfield(db_field, request, **kwargs)
+        if field and db_field.name in ("saida","destino","resumo"):
+            field.label = {"saida":"Duração ou temporada","destino":"Itinerário","resumo":"Descrição no catálogo"}[db_field.name]
+        return field
+    list_display = ['titulo','categoria','valor','ordem','publicado']
+    list_filter = ['categoria','publicado']
+    fieldsets = [
+        ('Catálogo',{'fields':('titulo','categoria','selo','saida','destino','resumo','valor','capa','ordem','publicado')}),
+        ('Página de detalhes',{'fields':('texto','preco','link','botao'),'classes':('collapse',)})]
+
+@admin.register(Bloco)
+class Inicio(Config):
+    list_display = ['secao','rotulo','atual']
+    list_filter = ['secao']
+    search_fields = ['rotulo','texto','url','secao']
+    readonly_fields = ['secao','rotulo']
+    autocomplete_fields = ['imagem']
+    list_per_page = 50
+    def atual(self,obj):
+        if obj.imagem_id:
+            return format_html('<img src="/foto/{}/" width="90">',obj.imagem_id)
+        return (obj.url or obj.texto)[:110]
+    def get_fields(self,request,obj=None):
+        fields = ['secao','rotulo']
+        if obj and obj.imagem_id:
+            return fields + ['imagem','texto']
+        return fields + ['url' if obj and obj.url else 'texto']
+    def get_form(self,request,obj=None,**kwargs):
+        form = super().get_form(request,obj,**kwargs)
+        for name in ['imagem','url']:
+            if name in form.base_fields:
+                form.base_fields[name].required = True
+        if obj and obj.imagem_id:
+            form.base_fields['texto'].label = 'Texto alternativo'
+        return form
+
+@admin.register(Destaque,Duvida)
+class Colecao(admin.ModelAdmin):
+    list_display = ['__str__','ordem','publicado']
+    list_editable = ['ordem','publicado']
+    list_filter = ['publicado']
+
+@admin.register(Site)
+class Detalhes(Config):
+    fieldsets = [('Cabeçalho e rodapé das páginas internas', {
+        'fields': ('nome','logo','catalogo','contato','whatsapp','email','rodape'),
+        'description': 'Para alterar a página inicial use Página inicial — textos, imagens e links.'
+    })]

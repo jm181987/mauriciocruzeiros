@@ -1,0 +1,65 @@
+<?php
+session_set_cookie_params(['secure'=>true,'httponly'=>true,'samesite'=>'Strict']);
+session_start();
+header('Cache-Control: no-store');
+header('X-Frame-Options: DENY');
+$_SESSION['csrf']??=bin2hex(random_bytes(32));
+function post($k){return trim((string)($_POST[$k]??''));}
+function field($name,$label,$value='',$type='text'){echo '<label>'.h($label).'<input type="'.h($type).'" name="'.h($name).'" value="'.h($value).'"></label>';}
+function startform(){echo '<form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="'.h($_SESSION['csrf']).'">';}
+function savebutton(){echo '<button>Salvar alterações</button></form>';}
+function update($sql,$args){global $db;$db->prepare($sql)->execute($args);}
+$section=$_GET['s']??'';
+$error='';
+if($_SERVER['REQUEST_METHOD']==='POST'){
+ if(!hash_equals($_SESSION['csrf'],post('csrf'))){http_response_code(403);exit;}
+ if(empty($_SESSION['auth'])){
+  $hash=getenv('ADMIN_PASSWORD_HASH');
+  if($hash && password_verify(post('password'),$hash)){session_regenerate_id(true);$_SESSION['auth']=true;header('Location: /admin/');exit;}
+  sleep(2);$error='Senha incorreta.';
+ }else{
+  try{
+   $id=filter_var(post('id'),FILTER_VALIDATE_INT);
+   if($section==='sair'){session_destroy();header('Location: /admin/');exit;}
+   if($section==='cruzeiros' && $id){
+    $price=filter_var(post('valor'),FILTER_VALIDATE_INT,['options'=>['min_range'=>0,'max_range'=>2147483647]]);
+    if($price===false||!post('titulo')||(post('link')&&!urlok(post('link'))))throw new RuntimeException('Confira os campos.');
+    $db->beginTransaction();
+    update('UPDATE cms_conteudo SET titulo=?,resumo=?,publicado=CAST(? AS boolean) WHERE id=? AND EXISTS(SELECT 1 FROM cms_produto WHERE conteudo_ptr_id=?)',[post('titulo'),post('resumo'),isset($_POST['publicado'])?'true':'false',$id,$id]);
+    update('UPDATE cms_produto SET valor=?,saida=?,destino=?,link=? WHERE conteudo_ptr_id=?',[$price,post('saida'),post('destino'),post('link'),$id]);
+    $db->commit();
+   }elseif($section==='site' && $id){
+    $b=one('SELECT * FROM cms_bloco WHERE id=?',[$id]);
+    if(!$b)throw new RuntimeException('Campo não encontrado.');
+    if($b['url']){if(!urlok(post('valor')))throw new RuntimeException('Link inválido.');update('UPDATE cms_bloco SET url=? WHERE id=?',[post('valor'),$id]);}
+    else update('UPDATE cms_bloco SET texto=? WHERE id=?',[post('valor'),$id]);
+   }elseif($section==='contato'){
+    if(!urlok(post('orcamento')))throw new RuntimeException('Link inválido.');
+    if(post('whatsapp')&&!preg_match('/^[1-9][0-9]{7,14}$/',post('whatsapp')))throw new RuntimeException('WhatsApp: use DDI e número.');
+    if(post('email')&&!filter_var(post('email'),FILTER_VALIDATE_EMAIL))throw new RuntimeException('E-mail inválido.');
+    $db->beginTransaction();update('UPDATE cms_site SET whatsapp=?,email=? WHERE id=1',[post('whatsapp'),post('email')]);update("UPDATE cms_bloco SET url=? WHERE chave='orcamento'",[post('orcamento')]);$db->commit();
+   }elseif($section==='fotos' && $id){
+    $f=$_FILES['foto']??null;
+    if(!$f||$f['error']!==UPLOAD_ERR_OK||$f['size']>8388608)throw new RuntimeException('Escolha uma foto de até 8 MB.');
+    $info=getimagesize($f['tmp_name']);
+    if(!$info||$info[0]*$info[1]>24000000||!in_array($info['mime'],['image/jpeg','image/png','image/webp'],true))throw new RuntimeException('Imagem inválida.');
+    $img=imagecreatefromstring(file_get_contents($f['tmp_name']));if(!$img)throw new RuntimeException('Imagem inválida.');
+    ob_start();imagewebp($img,null,85);$data=ob_get_clean();if(!$data)throw new RuntimeException('Imagem inválida.');
+    update("UPDATE cms_foto SET dados=decode(?,'hex'),descricao=? WHERE id=?",[bin2hex($data),post('descricao'),$id]);
+   }else throw new RuntimeException('Ação inválida.');
+   header('Location: /admin/?s='.rawurlencode($section).'&ok=1');exit;
+  }catch(Throwable $e){if($db->inTransaction())$db->rollBack();$error='Não foi possível salvar. Confira os campos.';}
+ }
+}
+?><!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meu site</title><style>
+*{box-sizing:border-box}body{font:17px system-ui;background:#f3f6f8;color:#153247;margin:0}main{max-width:850px;margin:auto;padding:24px}header{background:#12364c;color:white;padding:20px}a{color:#12607a}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}nav a,form,details{background:white;border:1px solid #dce5e9;border-radius:14px;padding:20px;margin:12px 0}nav a{text-decoration:none;font-size:22px;font-weight:bold}label{display:block;margin:14px 0}input:not([type=checkbox]),textarea{display:block;width:100%;font:inherit;padding:12px;border:1px solid #9babb5;border-radius:8px}button{background:#167447;color:white;border:0;border-radius:8px;padding:14px 20px;font:inherit;cursor:pointer}img{width:130px;border-radius:8px}summary{cursor:pointer;font-weight:bold;padding:8px}small{display:block;font-weight:normal}
+</style><header>Maurício Cruzeiros</header><main>
+<?php if($error): ?><p role="alert"><?=h($error)?></p><?php endif; ?>
+<?php if(empty($_SESSION['auth'])): ?><h1>Entrar</h1><?php startform();field('password','Senha','','password');?><button>Entrar</button></form>
+<?php else: ?><p><a href="/admin/">← Menu principal</a> · <a href="/">Ver meu site</a></p>
+<?php if(isset($_GET['ok'])): ?><p role="status">Alterações salvas!</p><?php endif; ?>
+<?php if($section==='cruzeiros'): ?><h1>Meus cruzeiros</h1><?php foreach(rows('SELECT c.*,p.* FROM cms_conteudo c JOIN cms_produto p ON p.conteudo_ptr_id=c.id ORDER BY c.ordem,c.id') as $p): ?><details><summary><?=h($p['titulo'])?> — R$ <?=h($p['valor'])?></summary><?php startform();?><input type="hidden" name="id" value="<?=h($p['id'])?>"><?php field('titulo','Nome',$p['titulo']);field('valor','Preço por pessoa (R$)',$p['valor'],'number');field('saida','Duração',$p['saida']);field('destino','Itinerário',$p['destino']);field('resumo','Descrição',$p['resumo']);field('link','Link de reserva',$p['link'],'url');?><label><input type="checkbox" name="publicado" <?=$p['publicado']?'checked':''?>> Mostrar no site</label><?php savebutton();?></details><?php endforeach; ?>
+<?php elseif($section==='site'): ?><h1>Textos do site</h1><?php foreach(rows('SELECT * FROM cms_bloco ORDER BY id') as $b): ?><details><summary><?=h($b['secao'].' · '.$b['rotulo'])?></summary><?php startform();?><input type="hidden" name="id" value="<?=h($b['id'])?>"><label>Conteúdo<textarea name="valor" rows="4"><?=h($b['url']?:$b['texto'])?></textarea></label><?php savebutton();?></details><?php endforeach; ?>
+<?php elseif($section==='fotos'): ?><h1>Minhas fotos</h1><?php foreach(rows('SELECT id,descricao FROM cms_foto ORDER BY id') as $f): ?><details><summary><?=h($f['descricao'])?></summary><img src="/foto/<?=h($f['id'])?>/" alt=""><?php startform();?><input type="hidden" name="id" value="<?=h($f['id'])?>"><?php field('descricao','Descrição',$f['descricao']);?><label>Substituir foto<input type="file" name="foto" accept="image/jpeg,image/png,image/webp" required></label><small>A foto será substituída em todo o site.</small><?php savebutton();?></details><?php endforeach; ?>
+<?php elseif($section==='contato'): ?><h1>Meu contato</h1><?php $s=one('SELECT * FROM cms_site WHERE id=1');$b=one("SELECT url FROM cms_bloco WHERE chave='orcamento'");startform();field('whatsapp','WhatsApp com DDI',$s['whatsapp']);field('email','E-mail',$s['email'],'email');field('orcamento','Link de orçamento',$b['url'],'url');savebutton();?>
+<?php else: ?><h1>O que você quer atualizar?</h1><nav><a href="?s=cruzeiros">Meus cruzeiros<small>Preços e reservas</small></a><a href="?s=site">Meu site<small>Textos e links</small></a><a href="?s=fotos">Minhas fotos<small>Substituir imagens</small></a><a href="?s=contato">Meu contato<small>WhatsApp e e-mail</small></a></nav><?php startform();?><button formaction="?s=sair">Sair</button></form><?php endif; endif; ?></main></html>
